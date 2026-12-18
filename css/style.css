@@ -9,6 +9,12 @@
 :root {
 	--sidebar-width: 300px;
 	--sidebar-gap: 28px;
+	/* Every font size is multiplied by this. Set by Settings → Playback → Text size. */
+	--text-scale: 1;
+}
+
+html.text-large {
+	--text-scale: 1.2;
 }
 
 * {
@@ -101,13 +107,13 @@ button {
 
 .brand-name {
 	flex: 1;
-	font-size: 24px;
+	font-size: calc(24px * var(--text-scale, 1));
 	font-weight: 600;
 	color: #f5f5f7;
 }
 
 .live-clock {
-	font-size: 20px;
+	font-size: calc(20px * var(--text-scale, 1));
 	color: #aeaeb2;
 }
 
@@ -120,7 +126,7 @@ button {
 	padding: 0 18px;
 	margin-bottom: 4px;
 	border-radius: 30px;
-	font-size: 22px;
+	font-size: calc(22px * var(--text-scale, 1));
 	text-align: left;
 	color: #e5e5ea;
 }
@@ -140,7 +146,7 @@ button {
 .menu-count {
 	flex-shrink: 0;
 	margin-left: 10px;
-	font-size: 18px;
+	font-size: calc(18px * var(--text-scale, 1));
 	color: #aeaeb2;
 }
 
@@ -163,12 +169,12 @@ button {
 .menu-scroll .menu-item {
 	height: 52px;
 	border-radius: 26px;
-	font-size: 20px;
+	font-size: calc(20px * var(--text-scale, 1));
 }
 
 .menu-header {
 	flex-shrink: 0;
-	font-size: 17px;
+	font-size: calc(17px * var(--text-scale, 1));
 	font-weight: 600;
 	color: #aeaeb2;
 	padding: 18px 18px 10px;
@@ -217,7 +223,7 @@ button {
 
 .menu-back-arrow {
 	margin-right: 10px;
-	font-size: 30px;
+	font-size: calc(30px * var(--text-scale, 1));
 	line-height: 1;
 }
 
@@ -407,7 +413,7 @@ html.menu-dim .video-dim {
 
 
 .empty-hint {
-	font-size: 21px;
+	font-size: calc(21px * var(--text-scale, 1));
 	color: #aeaeb2;
 	padding: 24px 22px;
 }
@@ -442,7 +448,7 @@ html.menu-dim .video-dim {
 
 .live-title {
 	flex: 1;
-	font-size: 32px;
+	font-size: calc(32px * var(--text-scale, 1));
 	font-weight: 700;
 	color: #f5f5f7;
 	white-space: nowrap;
@@ -453,7 +459,7 @@ html.menu-dim .video-dim {
 .live-count {
 	flex-shrink: 0;
 	margin-left: 14px;
-	font-size: 19px;
+	font-size: calc(19px * var(--text-scale, 1));
 	color: #aeaeb2;
 }
 
@@ -472,14 +478,14 @@ html.menu-dim .video-dim {
 	margin-bottom: 8px;
 	padding: 0 18px;
 	border-radius: 24px;
-	font-size: 23px;
+	font-size: calc(23px * var(--text-scale, 1));
 	color: #e5e5ea;
 }
 
 .live-row .live-num {
 	width: 60px;
 	flex-shrink: 0;
-	font-size: 19px;
+	font-size: calc(19px * var(--text-scale, 1));
 	color: #aeaeb2;
 }
 
@@ -492,7 +498,7 @@ html.menu-dim .video-dim {
 	background: rgba(255, 255, 255, 0.08) center / contain no-repeat;
 	text-align: center;
 	line-height: 48px;
-	font-size: 20px;
+	font-size: calc(20px * var(--text-scale, 1));
 	font-weight: 600;
 	color: #aeaeb2;
 }
@@ -513,7 +519,7 @@ html.menu-dim .video-dim {
 
 .live-row .live-sub {
 	margin-top: 3px;
-	font-size: 18px;
+	font-size: calc(18px * var(--text-scale, 1));
 	color: #aeaeb2;
 }
 
@@ -524,7 +530,7 @@ html.menu-dim .video-dim {
 .live-row .live-mark {
 	flex-shrink: 0;
 	margin-left: 12px;
-	font-size: 16px;
+	font-size: calc(16px * var(--text-scale, 1));
 	color: #aeaeb2;
 }
 
@@ -601,7 +607,7 @@ html.menu-dim .video-dim {
 .badge-fav {
 	display: inline-block;
 	margin-right: 18px;
-	font-size: 17px;
+	font-size: calc(17px * var(--text-scale, 1));
 	font-weight: 600;
 	letter-spacing: 1.5px;
 }
@@ -620,7 +626,7 @@ html.menu-dim .video-dim {
 }
 
 .live-info-name {
-	font-size: 64px;
+	font-size: calc(64px * var(--text-scale, 1));
 	font-weight: 700;
 	line-height: 1.1;
 	color: #ffffff;
@@ -636,7 +642,7 @@ html.menu-dim .video-dim {
 
 .live-info-group {
 	margin-top: 10px;
-	font-size: 24px;
+	font-size: calc(24px * var(--text-scale, 1));
 	color: #c7c7cc;
 	white-space: nowrap;
 	overflow: hidden;
@@ -662,7 +668,7 @@ html.menu-dim .video-dim {
 
 .live-prog-title {
 	min-width: 0;
-	font-size: 30px;
+	font-size: calc(30px * var(--text-scale, 1));
 	font-weight: 600;
 	color: #ffffff;
 	white-space: nowrap;
@@ -673,7 +679,7 @@ html.menu-dim .video-dim {
 .live-prog-time {
 	flex-shrink: 0;
 	margin-left: 18px;
-	font-size: 22px;
+	font-size: calc(22px * var(--text-scale, 1));
 	color: #c7c7cc;
 }
 
@@ -694,7 +700,7 @@ html.menu-dim .video-dim {
 .live-prog-desc {
 	margin-top: 12px;
 	max-height: 58px;
-	font-size: 20px;
+	font-size: calc(20px * var(--text-scale, 1));
 	line-height: 29px;
 	color: #c7c7cc;
 	overflow: hidden;
@@ -702,7 +708,7 @@ html.menu-dim .video-dim {
 
 .live-prog-next {
 	margin-top: 10px;
-	font-size: 20px;
+	font-size: calc(20px * var(--text-scale, 1));
 	color: #aeaeb2;
 	white-space: nowrap;
 	overflow: hidden;
@@ -712,13 +718,13 @@ html.menu-dim .video-dim {
 .live-status {
 	min-height: 26px;
 	margin-top: 14px;
-	font-size: 20px;
+	font-size: calc(20px * var(--text-scale, 1));
 	color: #aeaeb2;
 }
 
 .live-keys {
 	margin-top: 18px;
-	font-size: 19px;
+	font-size: calc(19px * var(--text-scale, 1));
 	color: rgba(255, 255, 255, 0.6);
 }
 
@@ -728,7 +734,7 @@ html.menu-dim .video-dim {
 	left: 50%;
 	transform: translate(-50%, -50%);
 	text-align: center;
-	font-size: 26px;
+	font-size: calc(26px * var(--text-scale, 1));
 	color: #aeaeb2;
 	background: rgba(8, 8, 8, 0.85);
 	padding: 28px 44px;
@@ -747,7 +753,7 @@ html.menu-dim .video-dim {
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
-	font-size: 28px;
+	font-size: calc(28px * var(--text-scale, 1));
 	color: #aeaeb2;
 }
 
@@ -797,13 +803,13 @@ html.menu-dim .video-dim {
 .guide-title {
 	flex: 1;
 	margin: 0;
-	font-size: 32px;
+	font-size: calc(32px * var(--text-scale, 1));
 	font-weight: 700;
 	color: #f5f5f7;
 }
 
 .guide-date {
-	font-size: 22px;
+	font-size: calc(22px * var(--text-scale, 1));
 	color: #aeaeb2;
 }
 
@@ -815,7 +821,7 @@ html.menu-dim .video-dim {
 }
 
 .guide-info-title {
-	font-size: 36px;
+	font-size: calc(36px * var(--text-scale, 1));
 	font-weight: 700;
 	color: #ffffff;
 	white-space: nowrap;
@@ -825,7 +831,7 @@ html.menu-dim .video-dim {
 
 .guide-info-meta {
 	margin-top: 6px;
-	font-size: 22px;
+	font-size: calc(22px * var(--text-scale, 1));
 	color: #c7c7cc;
 	white-space: nowrap;
 	overflow: hidden;
@@ -835,7 +841,7 @@ html.menu-dim .video-dim {
 .guide-info-desc {
 	margin-top: 8px;
 	max-height: 58px;
-	font-size: 20px;
+	font-size: calc(20px * var(--text-scale, 1));
 	line-height: 29px;
 	color: #aeaeb2;
 	overflow: hidden;
@@ -864,7 +870,7 @@ html.menu-dim .video-dim {
 	top: 6px;
 	padding-left: 8px;
 	border-left: 1px solid rgba(255, 255, 255, 0.25);
-	font-size: 19px;
+	font-size: calc(19px * var(--text-scale, 1));
 	line-height: 26px;
 	color: #c7c7cc;
 }
@@ -887,7 +893,7 @@ html.menu-dim .video-dim {
 	display: flex;
 	align-items: center;
 	padding: 0 14px 0 8px;
-	font-size: 21px;
+	font-size: calc(21px * var(--text-scale, 1));
 	color: #c7c7cc;
 }
 
@@ -904,7 +910,7 @@ html.menu-dim .video-dim {
 	background: rgba(255, 255, 255, 0.08) center / contain no-repeat;
 	text-align: center;
 	line-height: 44px;
-	font-size: 18px;
+	font-size: calc(18px * var(--text-scale, 1));
 	font-weight: 600;
 	color: #aeaeb2;
 }
@@ -929,7 +935,7 @@ html.menu-dim .video-dim {
 	padding: 0 14px;
 	border-radius: 16px;
 	background: rgba(255, 255, 255, 0.07);
-	font-size: 21px;
+	font-size: calc(21px * var(--text-scale, 1));
 	line-height: 72px;
 	color: #c7c7cc;
 	white-space: nowrap;
@@ -966,7 +972,7 @@ html.menu-dim .video-dim {
 .guide-keys {
 	flex-shrink: 0;
 	padding: 8px 8px 0;
-	font-size: 19px;
+	font-size: calc(19px * var(--text-scale, 1));
 	color: #aeaeb2;
 }
 
@@ -1003,7 +1009,7 @@ html.menu-dim .video-dim {
 .settings-section-title {
 	flex-shrink: 0;
 	margin: 0;
-	font-size: 32px;
+	font-size: calc(32px * var(--text-scale, 1));
 	font-weight: 700;
 	color: #f5f5f7;
 }
@@ -1037,7 +1043,7 @@ html.menu-dim .video-dim {
 	margin-top: 14px;
 	padding: 14px 8px 0;
 	border-top: 1px solid rgba(255, 255, 255, 0.12);
-	font-size: 21px;
+	font-size: calc(21px * var(--text-scale, 1));
 	line-height: 30px;
 	color: #aeaeb2;
 	overflow: hidden;
@@ -1045,7 +1051,7 @@ html.menu-dim .video-dim {
 
 .setting-group {
 	padding: 18px 10px 10px;
-	font-size: 19px;
+	font-size: calc(19px * var(--text-scale, 1));
 	font-weight: 600;
 	color: #aeaeb2;
 }
@@ -1068,7 +1074,7 @@ html.menu-dim .video-dim {
 	padding: 0 22px;
 	border-radius: 24px;
 	background: rgba(255, 255, 255, 0.07);
-	font-size: 23px;
+	font-size: calc(23px * var(--text-scale, 1));
 	text-align: left;
 	color: #f5f5f7;
 }
@@ -1084,14 +1090,14 @@ html.menu-dim .video-dim {
 .setting-value {
 	flex-shrink: 0;
 	margin-left: 18px;
-	font-size: 21px;
+	font-size: calc(21px * var(--text-scale, 1));
 	color: #aeaeb2;
 }
 
 .setting-arrow {
 	flex-shrink: 0;
 	margin-left: 14px;
-	font-size: 28px;
+	font-size: calc(28px * var(--text-scale, 1));
 	line-height: 1;
 	color: #aeaeb2;
 }
@@ -1102,7 +1108,7 @@ html.menu-dim .video-dim {
 	align-items: center;
 	min-height: 56px;
 	padding: 0 22px;
-	font-size: 22px;
+	font-size: calc(22px * var(--text-scale, 1));
 	color: #c7c7cc;
 }
 
@@ -1167,13 +1173,13 @@ html.menu-dim .video-dim {
 }
 
 .setting-playlist .playlist-name {
-	font-size: 23px;
+	font-size: calc(23px * var(--text-scale, 1));
 	font-weight: 600;
 }
 
 .setting-playlist .playlist-url {
 	margin-top: 4px;
-	font-size: 18px;
+	font-size: calc(18px * var(--text-scale, 1));
 	color: #aeaeb2;
 }
 
@@ -1183,7 +1189,7 @@ html.menu-dim .video-dim {
 	justify-content: center;
 	margin-left: 10px;
 	padding: 0;
-	font-size: 21px;
+	font-size: calc(21px * var(--text-scale, 1));
 }
 
 .setting-side.delete {
@@ -1197,7 +1203,7 @@ html.menu-dim .video-dim {
 	white-space: pre-wrap;
 	word-break: break-all;
 	font-family: monospace;
-	font-size: 18px;
+	font-size: calc(18px * var(--text-scale, 1));
 	line-height: 1.5;
 	color: #aeaeb2;
 }
@@ -1251,7 +1257,7 @@ html.menu-dim .video-dim {
 
 .report-text {
 	margin-top: 24px;
-	font-size: 22px;
+	font-size: calc(22px * var(--text-scale, 1));
 	line-height: 1.45;
 	color: #c7c7cc;
 }
@@ -1261,13 +1267,13 @@ html.menu-dim .video-dim {
 }
 
 .report-title {
-	font-size: 30px;
+	font-size: calc(30px * var(--text-scale, 1));
 	font-weight: 600;
 	color: #f5f5f7;
 }
 
 .report-note {
-	font-size: 19px;
+	font-size: calc(19px * var(--text-scale, 1));
 	color: #aeaeb2;
 }
 
@@ -1302,13 +1308,13 @@ html.menu-dim .video-dim {
 }
 
 .add-playlist-panel h2 {
-	font-size: 36px;
+	font-size: calc(36px * var(--text-scale, 1));
 	font-weight: 600;
 	margin-bottom: 10px;
 }
 
 .add-playlist-panel .hint {
-	font-size: 22px;
+	font-size: calc(22px * var(--text-scale, 1));
 	color: #aeaeb2;
 	margin-bottom: 28px;
 }
@@ -1318,7 +1324,7 @@ html.menu-dim .video-dim {
 	width: 100%;
 	box-sizing: border-box;
 	font-family: inherit;
-	font-size: 28px;
+	font-size: calc(28px * var(--text-scale, 1));
 	background: #161618;
 	border: 2px solid #6e6e73;
 	border-radius: 20px;
@@ -1341,13 +1347,13 @@ html.menu-dim .video-dim {
 
 .field-label {
 	display: block;
-	font-size: 22px;
+	font-size: calc(22px * var(--text-scale, 1));
 	color: #aeaeb2;
 	margin-bottom: 8px;
 }
 
 .input-tip {
-	font-size: 20px;
+	font-size: calc(20px * var(--text-scale, 1));
 	color: #aeaeb2;
 	margin-bottom: 32px;
 }
@@ -1361,7 +1367,7 @@ html.menu-dim .video-dim {
 }
 
 .btn {
-	font-size: 24px;
+	font-size: calc(24px * var(--text-scale, 1));
 	padding: 16px 42px;
 	border-radius: 20px;
 	background: #161618;
@@ -1402,14 +1408,14 @@ html.menu-dim .video-dim {
 }
 
 .notice-title {
-	font-size: 22px;
+	font-size: calc(22px * var(--text-scale, 1));
 	font-weight: 700;
 	color: #ffffff;
 }
 
 .notice-text {
 	margin-top: 4px;
-	font-size: 19px;
+	font-size: calc(19px * var(--text-scale, 1));
 	color: #c7c7cc;
 }
 
@@ -1422,7 +1428,7 @@ html.menu-dim .video-dim {
 	flex: 1;
 	height: 50px;
 	border-radius: 25px;
-	font-size: 19px;
+	font-size: calc(19px * var(--text-scale, 1));
 	font-weight: 600;
 	color: #f5f5f7;
 	background: rgba(255, 255, 255, 0.12);
@@ -1465,7 +1471,7 @@ html.menu-dim .video-dim {
 }
 
 .modal-box p {
-	font-size: 26px;
+	font-size: calc(26px * var(--text-scale, 1));
 	margin: 0 0 28px;
 	color: #f5f5f7;
 }
@@ -1573,7 +1579,7 @@ html.video-full .sidebar {
 }
 
 .player-status {
-	font-size: 20px;
+	font-size: calc(20px * var(--text-scale, 1));
 	color: #aeaeb2;
 	margin-top: 8px;
 	max-width: 1100px;
@@ -1590,7 +1596,7 @@ html.video-full .sidebar {
 	right: 72px;
 	bottom: 40px;
 	text-align: left;
-	font-size: 19px;
+	font-size: calc(19px * var(--text-scale, 1));
 	color: rgba(255, 255, 255, 0.65);
 	opacity: 0;
 	transition: opacity 0.3s;
@@ -1619,7 +1625,7 @@ html.video-full .sidebar {
 }
 
 .channel-panel-title {
-	font-size: 28px;
+	font-size: calc(28px * var(--text-scale, 1));
 	font-weight: 600;
 	padding: 0 36px 20px;
 	white-space: nowrap;
@@ -1634,7 +1640,7 @@ html.video-full .sidebar {
 }
 
 .channel-panel-hint {
-	font-size: 18px;
+	font-size: calc(18px * var(--text-scale, 1));
 	color: #aeaeb2;
 	padding: 16px 36px 0;
 }
@@ -1645,7 +1651,7 @@ html.video-full .sidebar {
 	right: 64px;
 	min-width: 140px;
 	padding: 14px 28px;
-	font-size: 64px;
+	font-size: calc(64px * var(--text-scale, 1));
 	font-weight: 600;
 	text-align: center;
 	color: #ffffff;
@@ -1675,7 +1681,7 @@ html.video-full .sidebar {
 }
 
 .now-playing-name {
-	font-size: 52px;
+	font-size: calc(52px * var(--text-scale, 1));
 	font-weight: 700;
 	line-height: 1.1;
 	color: #ffffff;
@@ -1683,7 +1689,7 @@ html.video-full .sidebar {
 
 .now-playing-group {
 	margin-top: 8px;
-	font-size: 22px;
+	font-size: calc(22px * var(--text-scale, 1));
 	color: #c7c7cc;
 }
 
@@ -1697,7 +1703,7 @@ html.video-full .sidebar {
 }
 
 .channel-tag {
-	font-size: 18px;
+	font-size: calc(18px * var(--text-scale, 1));
 	font-weight: 600;
 	line-height: 1;
 	color: #e5e5ea;
@@ -1710,7 +1716,7 @@ html.video-full .sidebar {
 .favorite-btn {
 	display: flex;
 	align-items: center;
-	font-size: 22px;
+	font-size: calc(22px * var(--text-scale, 1));
 	padding: 16px 28px;
 	border-radius: 999px;
 	color: #f5f5f7;
@@ -1718,7 +1724,7 @@ html.video-full .sidebar {
 }
 
 .favorite-btn #favoriteIcon {
-	font-size: 26px;
+	font-size: calc(26px * var(--text-scale, 1));
 	margin-right: 10px;
 	color: #636366;
 }
@@ -1739,7 +1745,7 @@ html.video-full .sidebar {
 	transform: translateX(-50%) translateY(20px);
 	padding: 16px 30px;
 	border-radius: 999px;
-	font-size: 22px;
+	font-size: calc(22px * var(--text-scale, 1));
 	opacity: 0;
 	transition: opacity 0.2s, transform 0.2s;
 	pointer-events: none;

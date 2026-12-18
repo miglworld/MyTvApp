@@ -49,13 +49,14 @@
     // ==========================================================================
     // Config / constants
     // ==========================================================================
-    var APP_VERSION = '0.13.14';
+    var APP_VERSION = '0.13.15';
     var PLAYLISTS_KEY = 'iptv_playlists';
     var ACTIVE_PLAYLISTS_KEY = 'iptv_active_playlist_id';
     var FAVORITES_KEY = 'iptv_favorites';
     var LAST_CHANNEL_KEY = 'iptv_last_channel';
     var PICTURE_TUNING_KEY = 'iptv_picture_tuning';
     var FAST_START_KEY = 'iptv_fast_start';
+    var TEXT_LARGE_KEY = 'iptv_text_large';
     var TAGGED_MODE_KEY = 'iptv_tagged_channels';
     var SEND_IDENTITY_KEY = 'iptv_send_identity';
     var FAILED_KEY = 'iptv_failed_channels';
@@ -232,6 +233,9 @@
     // longer default.
     var fastStart = readStored(FAST_START_KEY) !== '0';
     var fastStartFailureLogged = false;
+    // Large text: every font size is 20% bigger (css/style.css, html.text-large).
+    var textLarge = readStored(TEXT_LARGE_KEY) === '1';
+    document.documentElement.classList.toggle('text-large', textLarge);
 
     // Some playlists give a channel the browser identity ("user agent") its
     // server expects from a player. Settings switch, on by default: the
@@ -2506,6 +2510,15 @@
                 kind: 'toggle', label: 'Open the last channel at start', on: reopenLast,
                 hint: 'On: the app starts full screen on the last channel you watched. Off: it starts on the Live TV screen.',
                 run: function () { reopenLast = !reopenLast; storeFlag(REOPEN_LAST_KEY, reopenLast); }
+            });
+            rows.push({
+                kind: 'toggle', label: 'Large text', on: textLarge,
+                hint: 'Makes all text about 20% bigger, on every screen. The picture is not changed.',
+                run: function () {
+                    textLarge = !textLarge;
+                    storeFlag(TEXT_LARGE_KEY, textLarge);
+                    document.documentElement.classList.toggle('text-large', textLarge);
+                }
             });
         } else if (index === 2) {
             rows.push({

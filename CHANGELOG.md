@@ -2,6 +2,9 @@
 
 MyTvApp's own history starts at v0.1. Newest first.
 
+## v0.13.15 (dev branch, not released yet)
+- Settings → Playback → Large text: every text on every screen is about 20% bigger. The picture is not changed. Off by default.
+
 ## v0.13.14 (dev branch, not released yet)
 - When a playlist cannot be loaded, the message now ends with "Check the address and your connection."
 - The border of the playlist address field is lighter, so the field is easier to see (WCAG 1.4.11).
