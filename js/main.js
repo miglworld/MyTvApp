@@ -49,7 +49,7 @@
     // ==========================================================================
     // Config / constants
     // ==========================================================================
-    var APP_VERSION = '0.13.10';
+    var APP_VERSION = '0.13.11';
     var PLAYLISTS_KEY = 'iptv_playlists';
     var ACTIVE_PLAYLISTS_KEY = 'iptv_active_playlist_id';
     var FAVORITES_KEY = 'iptv_favorites';
@@ -3258,6 +3258,7 @@
         // A channel the user picks starts again from its own copy.
         state.copyTried = [ch.url];
         state.copySwitches = 0;
+        state.copyDeadline = Date.now() + COPY_WAIT_MAX_MS;
         state.zapContext = context;
         state.zapList = list && list.length ? list : [ch];
         state.zapTitle = title || 'Channels';
@@ -3510,10 +3511,14 @@
 
     // How many other copies a channel may switch to in one play-through.
     var COPY_SWITCHES_MAX = 2;
+    // The most time a channel may spend trying its copies, counted from the
+    // moment the user picks it. Past this, no other player or copy is tried.
+    var COPY_WAIT_MAX_MS = 40000;
 
     function tryNextEngine(token) {
         if (token !== state.playToken) return;
         var ch = state.nowPlaying;
+        if (state.copyDeadline && Date.now() >= state.copyDeadline) state.enginesLeft = [];
         var engine = state.enginesLeft.shift();
         stopEngines();
         if (!engine) {
@@ -3525,7 +3530,8 @@
             logEvent('could not play "' + ch.name + '": ' + (state.playErrors.join(' | ') || 'no player available'));
             // Another copy of the same channel, if there is one: play it and say so.
             var next = null;
-            if (state.copySwitches < COPY_SWITCHES_MAX && state.copyGroups && ch.copyKey) {
+            var inTime = !state.copyDeadline || Date.now() < state.copyDeadline;
+            if (inTime && state.copySwitches < COPY_SWITCHES_MAX && state.copyGroups && ch.copyKey) {
                 next = nextCopyFrom(state.copyGroups[ch.copyKey], ch, state.copyTried || [], function (c) { return !!failedChannels[c.url]; });
             }
             if (next) {
@@ -3545,6 +3551,8 @@
         }
         state.engine = engine;
         var patience = state.playErrors.length ? FALLBACK_WATCHDOG_MS : PLAY_WATCHDOG_MS;
+        // Never wait past the channel's time limit.
+        if (state.copyDeadline) patience = Math.max(0, Math.min(patience, state.copyDeadline - Date.now()));
         state.watchdogId = setTimeout(function () {
             if (token !== state.playToken || state.isPlaying) return;
             engineFailed(token, engineLabel(engine) + ': no video after ' + (patience / 1000) + ' s', engine);

@@ -2,6 +2,9 @@
 
 MyTvApp's own history starts at v0.1. Newest first.
 
+## v0.13.11 (dev branch, not released yet)
+- A channel with dead copies gives up after 40 seconds at most, counted from the moment it is picked. Before, three dead copies could keep it trying for about 78 seconds. Once the 40 seconds are up, no other copy or player is tried, and the app says the channel is not available.
+
 ## v0.13.10 (dev branch, not released yet)
 - Fixed three problems in the short time at start while a big playlist is still being read:
   - Switching a playlist on or off, or hiding tagged channels, in that time no longer empties the channel list until the reading ends. The channels read so far stay on screen, and a playlist switched off stops being read.
