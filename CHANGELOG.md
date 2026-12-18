@@ -2,6 +2,10 @@
 
 MyTvApp's own history starts at v0.1. Newest first.
 
+## v0.13.12 (dev branch, not released yet)
+- Accessibility: the TV Guide and Settings titles, and the Settings section titles, are now headings. Nothing looks different.
+- Readability: small grey text (channel numbers, menu counts, the channel panel hint, the Settings and guide text) is lighter, so it meets WCAG AA contrast on the dark panels. Channels that are dimmed show their logo letters a little stronger.
+
 ## v0.13.11 (dev branch, not released yet)
 - A channel with dead copies gives up after 40 seconds at most, counted from the moment it is picked. Before, three dead copies could keep it trying for about 78 seconds. Once the 40 seconds are up, no other copy or player is tried, and the app says the channel is not available.
 
