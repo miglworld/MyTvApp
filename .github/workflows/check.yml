@@ -3,7 +3,7 @@ name: Check
 # TVs update themselves from main, so nothing reaches it unchecked.
 on:
   pull_request:
-    branches: [main]
+    branches: [main, dev]
   push:
     branches: [main, dev]
 
