@@ -49,7 +49,7 @@
     // ==========================================================================
     // Config / constants
     // ==========================================================================
-    var APP_VERSION = '0.13.13';
+    var APP_VERSION = '0.13.14';
     var PLAYLISTS_KEY = 'iptv_playlists';
     var ACTIVE_PLAYLISTS_KEY = 'iptv_active_playlist_id';
     var FAVORITES_KEY = 'iptv_favorites';
@@ -108,6 +108,8 @@
     var OVERLAY_HIDE_MS = 5000;
     var TOAST_MS = 3000;
     var FETCH_TIMEOUT_MS = 15000;
+    // Added to every "could not load" message, so the user knows what to check.
+    var LOAD_HINT = '. Check the address and your connection.';
 
     // The bundled 14k-channel playlist was removed from the package. The ids/
     // URLs below identify it so older installs can drop the stale entry.
@@ -1981,7 +1983,7 @@
                 show();
                 // The TV Guide may have been opened on the first channels.
                 if (activeScreenId() === 'screen-guide') openGuide();
-                if (failures.length) showToast('Could not load ' + failures.join('; '));
+                if (failures.length) showToast('Could not load ' + failures.join('; ') + LOAD_HINT);
 
                 // Stored copies that are getting old: fetch a fresh one, a little
                 // after the start so it does not compete with the first screen.
@@ -3066,7 +3068,7 @@
             saveActivePlaylistIds();
             refreshSettings();
             loadChannelsForPlaylist(pl).then(function (err) {
-                if (err) showToast('Could not load "' + pl.name + '": ' + err.message);
+                if (err) showToast('Could not load "' + pl.name + '": ' + err.message + LOAD_HINT);
             });
         } else {
             state.activePlaylistIds.splice(idx, 1);
@@ -3085,7 +3087,7 @@
         switchToScreen('screen-settings');
         showToast('Playlist added');
         loadChannelsForPlaylist(newPl).then(function (err) {
-            if (err) showToast('Could not load "' + newPl.name + '": ' + err.message);
+            if (err) showToast('Could not load "' + newPl.name + '": ' + err.message + LOAD_HINT);
         });
     }
 
@@ -3195,7 +3197,7 @@
             showToast('Playlist added');
         }
         loadChannelsForPlaylist(pl).then(function (err) {
-            if (err) showToast('Could not load "' + pl.name + '": ' + err.message);
+            if (err) showToast('Could not load "' + pl.name + '": ' + err.message + LOAD_HINT);
         });
     }
 
