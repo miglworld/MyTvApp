@@ -370,9 +370,10 @@ html.avplay-active .add-playlist-panel {
 	position: relative;
 }
 
-/* Over the picture, under the screens and the sidebar. Fades in while the
-   menu is open, so its text and buttons read against a dark background
-   instead of moving video. Other screens use darker panels instead. */
+/* Over the picture, under the screens and the sidebar. Fades in on every
+   screen that is not full screen, and while the menu is open in full screen,
+   so the text and buttons read against a dark background instead of moving
+   video. Full screen itself stays bright. */
 .video-dim {
 	position: fixed;
 	top: 0;
@@ -386,6 +387,7 @@ html.avplay-active .add-playlist-panel {
 	transition: opacity 0.2s ease-out;
 }
 
+html:not(.video-full) .video-dim,
 html.menu-dim .video-dim {
 	opacity: 1;
 }

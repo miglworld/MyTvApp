@@ -49,7 +49,7 @@
     // ==========================================================================
     // Config / constants
     // ==========================================================================
-    var APP_VERSION = '0.13.12';
+    var APP_VERSION = '0.13.13';
     var PLAYLISTS_KEY = 'iptv_playlists';
     var ACTIVE_PLAYLISTS_KEY = 'iptv_active_playlist_id';
     var FAVORITES_KEY = 'iptv_favorites';
@@ -596,9 +596,9 @@
         syncMenuDim();
     }
 
-    // Dims the picture behind the menu, so its text reads clearly. Settings,
-    // Add Playlist and the channel list keep the picture bright: their panels
-    // are dark enough on their own.
+    // Dims the picture behind the menu in full screen, so its text reads
+    // clearly. Outside full screen the picture is always dimmed (CSS: the
+    // video-full class), on every screen.
     function syncMenuDim() {
         document.documentElement.classList.toggle('menu-dim', Focus.currentZone === 'sideMenu');
     }
