@@ -1122,8 +1122,7 @@ html.menu-dim .video-dim {
 	text-overflow: ellipsis;
 }
 
-/* Switch: a capsule with a round knob; knob to the right when on. On is white
-   with a dark knob, so red stays the only accent colour. */
+/* Switch: a capsule with a round knob; green and knob to the right when on. */
 .switch {
 	position: relative;
 	flex-shrink: 0;
@@ -1146,12 +1145,11 @@ html.menu-dim .video-dim {
 }
 
 .switch.on {
-	background: #f2f2f7;
+	background: #30d158;
 }
 
 .switch.on span {
 	left: 29px;
-	background: #1c1c1e;
 }
 
 .focused .switch {
@@ -1159,11 +1157,7 @@ html.menu-dim .video-dim {
 }
 
 .focused .switch.on {
-	background: #1c1c1e;
-}
-
-.focused .switch.on span {
-	background: #ffffff;
+	background: #30d158;
 }
 
 /* A playlist: name over its address. */
