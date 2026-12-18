@@ -2,11 +2,14 @@
 
 MyTvApp's own history starts at v0.1. Newest first.
 
+## v0.13.17 (dev branch, not released yet)
+- Switches: "on" is green again, with a white knob, as in 0.13.15. Red stays the accent colour for LIVE, the present line, the favourite dot and Delete.
+
 ## v0.13.16 (dev branch, not released yet)
 - Full screen: while the channel panel is open, the player's key hints step aside, so the two hints no longer overlap.
 - TV Guide: the red line for the present runs behind the programme titles, so the titles stay easy to read.
 - Report a problem: the preview on screen shows plain words, without the Markdown marks. The issue on GitHub is unchanged.
-- Red is the accent colour for LIVE, the present line, the favourite dot and Delete. The switches keep their green.
+- Switches: "on" is white with a dark knob, not green. Red is now the only accent colour: LIVE, the present line, the favourite dot and Delete.
 - Readability: all text that is read (channel names and numbers, counts, hints, guide times and titles, settings labels and values, notices) is at least 22 px, up from 16 to 21 px. The logo letters and the favourite dot keep their size.
 
 ## v0.13.15 (dev branch, not released yet)

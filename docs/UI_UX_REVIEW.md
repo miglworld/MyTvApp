@@ -39,7 +39,8 @@ Not measured on the TV itself. The checks are from screenshots and computed styl
 
 Findings 1 to 5 were fixed in 0.13.16 (see `CHANGELOG.md`). All readable text is now at
 least 22 px. The logo letters and the star and dot marks keep their smaller size. The
-red accent is kept. The green switch was kept, at the owner's request.
+red accent is kept. The switches were white in 0.13.16 and are green again from 0.13.17,
+at the owner's request.
 
 ## Checked and fine
 
