@@ -49,7 +49,7 @@
     // ==========================================================================
     // Config / constants
     // ==========================================================================
-    var APP_VERSION = '0.13.15';
+    var APP_VERSION = '0.13.16';
     var PLAYLISTS_KEY = 'iptv_playlists';
     var ACTIVE_PLAYLISTS_KEY = 'iptv_active_playlist_id';
     var FAVORITES_KEY = 'iptv_favorites';
@@ -2194,6 +2194,12 @@
         return text;
     }
 
+    // The preview on the TV shows the same words without the Markdown marks.
+    // The issue on GitHub keeps them, so GitHub draws the bold and the code block.
+    function plainReportText(md) {
+        return md.split('\n').filter(function (line) { return line !== '```'; }).join('\n').replace(/\*\*/g, '');
+    }
+
     function formEncode(text) {
         return encodeURIComponent(text).replace(/%20/g, '+');
     }
@@ -2718,7 +2724,7 @@
         card.appendChild(text);
         var body = document.createElement('button');
         body.className = 'setting-row setting-log';
-        body.textContent = report.body;
+        body.textContent = plainReportText(report.body);
         body.addEventListener('click', refreshSettings);
         layout.appendChild(card);
         layout.appendChild(settingLine(hint, [body]));
@@ -3949,6 +3955,7 @@
         endInfoInteractive();
         document.getElementById('channelPanelTitle').textContent = state.zapTitle || 'Channels';
         document.getElementById('channelPanel').hidden = false;
+        document.getElementById('screen-player').classList.add('panel-open');
         renderChannelPanel();
     }
 
@@ -3956,6 +3963,7 @@
         state.panelOpen = false;
         var panel = document.getElementById('channelPanel');
         if (panel) panel.hidden = true;
+        document.getElementById('screen-player').classList.remove('panel-open');
     }
 
     function renderChannelPanel() {
