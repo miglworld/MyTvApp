@@ -49,13 +49,14 @@
     // ==========================================================================
     // Config / constants
     // ==========================================================================
-    var APP_VERSION = '0.13.10';
+    var APP_VERSION = '0.13.15';
     var PLAYLISTS_KEY = 'iptv_playlists';
     var ACTIVE_PLAYLISTS_KEY = 'iptv_active_playlist_id';
     var FAVORITES_KEY = 'iptv_favorites';
     var LAST_CHANNEL_KEY = 'iptv_last_channel';
     var PICTURE_TUNING_KEY = 'iptv_picture_tuning';
     var FAST_START_KEY = 'iptv_fast_start';
+    var TEXT_LARGE_KEY = 'iptv_text_large';
     var TAGGED_MODE_KEY = 'iptv_tagged_channels';
     var SEND_IDENTITY_KEY = 'iptv_send_identity';
     var FAILED_KEY = 'iptv_failed_channels';
@@ -108,6 +109,8 @@
     var OVERLAY_HIDE_MS = 5000;
     var TOAST_MS = 3000;
     var FETCH_TIMEOUT_MS = 15000;
+    // Added to every "could not load" message, so the user knows what to check.
+    var LOAD_HINT = '. Check the address and your connection.';
 
     // The bundled 14k-channel playlist was removed from the package. The ids/
     // URLs below identify it so older installs can drop the stale entry.
@@ -230,6 +233,9 @@
     // longer default.
     var fastStart = readStored(FAST_START_KEY) !== '0';
     var fastStartFailureLogged = false;
+    // Large text: every font size is 20% bigger (css/style.css, html.text-large).
+    var textLarge = readStored(TEXT_LARGE_KEY) === '1';
+    document.documentElement.classList.toggle('text-large', textLarge);
 
     // Some playlists give a channel the browser identity ("user agent") its
     // server expects from a player. Settings switch, on by default: the
@@ -596,9 +602,9 @@
         syncMenuDim();
     }
 
-    // Dims the picture behind the menu, so its text reads clearly. Settings,
-    // Add Playlist and the channel list keep the picture bright: their panels
-    // are dark enough on their own.
+    // Dims the picture behind the menu in full screen, so its text reads
+    // clearly. Outside full screen the picture is always dimmed (CSS: the
+    // video-full class), on every screen.
     function syncMenuDim() {
         document.documentElement.classList.toggle('menu-dim', Focus.currentZone === 'sideMenu');
     }
@@ -1981,7 +1987,7 @@
                 show();
                 // The TV Guide may have been opened on the first channels.
                 if (activeScreenId() === 'screen-guide') openGuide();
-                if (failures.length) showToast('Could not load ' + failures.join('; '));
+                if (failures.length) showToast('Could not load ' + failures.join('; ') + LOAD_HINT);
 
                 // Stored copies that are getting old: fetch a fresh one, a little
                 // after the start so it does not compete with the first screen.
@@ -2504,6 +2510,15 @@
                 kind: 'toggle', label: 'Open the last channel at start', on: reopenLast,
                 hint: 'On: the app starts full screen on the last channel you watched. Off: it starts on the Live TV screen.',
                 run: function () { reopenLast = !reopenLast; storeFlag(REOPEN_LAST_KEY, reopenLast); }
+            });
+            rows.push({
+                kind: 'toggle', label: 'Large text', on: textLarge,
+                hint: 'Makes all text about 20% bigger, on every screen. The picture is not changed.',
+                run: function () {
+                    textLarge = !textLarge;
+                    storeFlag(TEXT_LARGE_KEY, textLarge);
+                    document.documentElement.classList.toggle('text-large', textLarge);
+                }
             });
         } else if (index === 2) {
             rows.push({
@@ -3066,7 +3081,7 @@
             saveActivePlaylistIds();
             refreshSettings();
             loadChannelsForPlaylist(pl).then(function (err) {
-                if (err) showToast('Could not load "' + pl.name + '": ' + err.message);
+                if (err) showToast('Could not load "' + pl.name + '": ' + err.message + LOAD_HINT);
             });
         } else {
             state.activePlaylistIds.splice(idx, 1);
@@ -3085,7 +3100,7 @@
         switchToScreen('screen-settings');
         showToast('Playlist added');
         loadChannelsForPlaylist(newPl).then(function (err) {
-            if (err) showToast('Could not load "' + newPl.name + '": ' + err.message);
+            if (err) showToast('Could not load "' + newPl.name + '": ' + err.message + LOAD_HINT);
         });
     }
 
@@ -3195,7 +3210,7 @@
             showToast('Playlist added');
         }
         loadChannelsForPlaylist(pl).then(function (err) {
-            if (err) showToast('Could not load "' + pl.name + '": ' + err.message);
+            if (err) showToast('Could not load "' + pl.name + '": ' + err.message + LOAD_HINT);
         });
     }
 
@@ -3258,6 +3273,7 @@
         // A channel the user picks starts again from its own copy.
         state.copyTried = [ch.url];
         state.copySwitches = 0;
+        state.copyDeadline = Date.now() + COPY_WAIT_MAX_MS;
         state.zapContext = context;
         state.zapList = list && list.length ? list : [ch];
         state.zapTitle = title || 'Channels';
@@ -3510,10 +3526,14 @@
 
     // How many other copies a channel may switch to in one play-through.
     var COPY_SWITCHES_MAX = 2;
+    // The most time a channel may spend trying its copies, counted from the
+    // moment the user picks it. Past this, no other player or copy is tried.
+    var COPY_WAIT_MAX_MS = 40000;
 
     function tryNextEngine(token) {
         if (token !== state.playToken) return;
         var ch = state.nowPlaying;
+        if (state.copyDeadline && Date.now() >= state.copyDeadline) state.enginesLeft = [];
         var engine = state.enginesLeft.shift();
         stopEngines();
         if (!engine) {
@@ -3525,7 +3545,8 @@
             logEvent('could not play "' + ch.name + '": ' + (state.playErrors.join(' | ') || 'no player available'));
             // Another copy of the same channel, if there is one: play it and say so.
             var next = null;
-            if (state.copySwitches < COPY_SWITCHES_MAX && state.copyGroups && ch.copyKey) {
+            var inTime = !state.copyDeadline || Date.now() < state.copyDeadline;
+            if (inTime && state.copySwitches < COPY_SWITCHES_MAX && state.copyGroups && ch.copyKey) {
                 next = nextCopyFrom(state.copyGroups[ch.copyKey], ch, state.copyTried || [], function (c) { return !!failedChannels[c.url]; });
             }
             if (next) {
@@ -3545,6 +3566,8 @@
         }
         state.engine = engine;
         var patience = state.playErrors.length ? FALLBACK_WATCHDOG_MS : PLAY_WATCHDOG_MS;
+        // Never wait past the channel's time limit.
+        if (state.copyDeadline) patience = Math.max(0, Math.min(patience, state.copyDeadline - Date.now()));
         state.watchdogId = setTimeout(function () {
             if (token !== state.playToken || state.isPlaying) return;
             engineFailed(token, engineLabel(engine) + ': no video after ' + (patience / 1000) + ' s', engine);
