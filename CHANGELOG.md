@@ -2,6 +2,9 @@
 
 MyTvApp's own history starts at v0.1. Newest first.
 
+## v0.13.17 (dev branch, not released yet)
+- Switches: "on" is green again, with a white knob, as in 0.13.15. Red stays the accent colour for LIVE, the present line, the favourite dot and Delete.
+
 ## v0.13.16 (dev branch, not released yet)
 - Full screen: while the channel panel is open, the player's key hints step aside, so the two hints no longer overlap.
 - TV Guide: the red line for the present runs behind the programme titles, so the titles stay easy to read.
