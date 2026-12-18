@@ -10,7 +10,7 @@ name: Quality
 # into main is the release; TVs fetch it on their next start (see README).
 on:
   pull_request:
-    branches: [main]
+    branches: [main, dev]
   push:
     branches: [main, dev]
 
