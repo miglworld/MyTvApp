@@ -2,6 +2,11 @@
 
 MyTvApp's own history starts at v0.1. Newest first.
 
+## v0.13.18 (dev branch, not released yet)
+- New official logo: the silver symbol is next to the name in the side menu.
+- New app icon in the TV's app list. An update does not bring it: it shows after a new package is installed.
+- The README shows the new logo, and the logo files are in `docs/brand`.
+
 ## v0.13.17 (dev branch, not released yet)
 - Switches: "on" is green again, with a white knob, as in 0.13.15. Red stays the accent colour for LIVE, the present line, the favourite dot and Delete.
 

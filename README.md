@@ -1,5 +1,7 @@
 # MyTvApp
 
+![MyTvApp logo](docs/images/logo-header.png)
+
 The IPTV player for Samsung Tizen TVs: your M3U playlists, the TV remote, and updates from GitHub.
 
 [![Latest release](https://img.shields.io/github/v/release/miglworld/MyTvApp?label=release)](https://github.com/miglworld/MyTvApp/releases/latest) ![Platform: Samsung Tizen](https://img.shields.io/badge/platform-Samsung%20Tizen-1428A0) [![Check](https://github.com/miglworld/MyTvApp/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/miglworld/MyTvApp/actions/workflows/check.yml) [![CodeQL](https://github.com/miglworld/MyTvApp/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/miglworld/MyTvApp/actions/workflows/codeql.yml) ![Licence: all rights reserved](https://img.shields.io/badge/licence-all%20rights%20reserved-lightgrey)
@@ -267,7 +269,8 @@ CLAUDE.md               Points Claude Code to AGENTS.md
 docs/decisions.md       Why the app is built the way it is
 docs/ACCESSIBILITY_TEST_REPORT.md   WCAG 2.2 AA accessibility test
 docs/SECURITY_TEST_REPORT.md        Security and test report
-docs/images/            Screenshots used on this page
+docs/images/            Screenshots and the logo used on this page
+docs/brand/             Official logo files
 ```
 
 The `guide` branch holds the built programme guide that the app downloads; `main` is what installed TVs update from, and `dev` is where changes are tested first.
